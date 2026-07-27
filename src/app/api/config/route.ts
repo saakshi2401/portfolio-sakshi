@@ -6,9 +6,9 @@ export async function GET() {
   try {
     const config = await getPortfolioConfig();
     return NextResponse.json(config);
-  } catch (e) {
+  } catch (e: any) {
     console.error("API GET Config error:", e);
-    return NextResponse.json({ error: "Failed to fetch config" }, { status: 500 });
+    return NextResponse.json({ error: e.message || "Failed to fetch config" }, { status: 500 });
   }
 }
 
@@ -32,8 +32,8 @@ export async function PUT(request: Request) {
     }
     
     return NextResponse.json({ error: "Failed to save configuration" }, { status: 500 });
-  } catch (e) {
+  } catch (e: any) {
     console.error("API PUT Config error:", e);
-    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
+    return NextResponse.json({ error: e.message || "Internal Server Error" }, { status: 500 });
   }
 }
