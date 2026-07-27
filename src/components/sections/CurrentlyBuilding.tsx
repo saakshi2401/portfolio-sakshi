@@ -6,7 +6,13 @@ import WashiTape from "../ui/WashiTape";
 import Doodle from "../ui/Doodle";
 import LorelyBlueprintModal from "../notebook/LorelyBlueprintModal";
 
-export default function CurrentlyBuilding() {
+import { CurrentlyBuildingConfig } from "@/data/portfolioConfig";
+
+interface CurrentlyBuildingProps {
+  config: CurrentlyBuildingConfig;
+}
+
+export default function CurrentlyBuilding({ config }: CurrentlyBuildingProps) {
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
@@ -53,20 +59,20 @@ export default function CurrentlyBuilding() {
                 <Sparkles className="w-5 h-5 text-accent-pink" />
               </span>
               <span className="font-bold font-sans text-xs uppercase tracking-wider text-text-nearblack/60">
-                Core Startup Side Quest
+                {config.tag}
               </span>
             </div>
 
             <h3 className="font-serif text-2xl md:text-3xl font-bold text-text-nearblack leading-tight">
-              Lorely &bull; Learning Engine for Nerds
+              {config.title}
             </h3>
 
             <p className="font-sans text-text-nearblack/80 leading-relaxed text-sm md:text-base">
-              Lorely is a production-level website and application engineered for people who love to learn anything deeply. Think of it as a creative combination of <strong>Duolingo</strong>, <strong>Obsidian</strong>, and digital notes. It auto-generates custom curriculums for your favorite niche topics, visualizes the connections between subjects, and graphs mindmaps of your learning path.
+              {config.description}
             </p>
 
             <div className="flex flex-wrap gap-2 pt-2">
-              {["Next.js", "MongoDB", "TypeScript", "Tailwind CSS", "React Flow", "Gemini AI"].map((tech) => (
+              {config.tech.map((tech) => (
                 <span key={tech} className="px-3 py-1 bg-white/70 border border-black/[0.05] rounded-full text-xs font-semibold">
                   {tech}
                 </span>
@@ -88,7 +94,7 @@ export default function CurrentlyBuilding() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              Architecting relational node mappings &bull; Active development
+              {config.status}
             </div>
           </div>
 

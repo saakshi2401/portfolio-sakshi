@@ -15,36 +15,13 @@ interface ExperienceItem {
   rotation: number;
 }
 
-export default function Experience() {
-  const experiences: ExperienceItem[] = [
-    {
-      id: "skillcraft",
-      role: "Data Science Intern",
-      company: "SkillCraft Technology",
-      duration: "Mar 2025 - Apr 2025",
-      location: "Remote",
-      points: [
-        "Executed end-to-end data science workflows — data cleaning, exploratory data analysis, and predictive model building — using Python on real-world industry datasets.",
-        "Applied statistical methods including correlation analysis and hypothesis testing to surface actionable insights and improve model performance."
-      ],
-      color: "green",
-      rotation: 1.5,
-    },
-    {
-      id: "pehchaan",
-      role: "Content Writing Intern",
-      company: "Pehchaan The Street School",
-      duration: "Feb 2025 - May 2025",
-      location: "Remote",
-      points: [
-        "Authored outreach and awareness content for social impact campaigns, tailoring tone and messaging for diverse audience segments across platforms.",
-        "Developed platform-specific digital content strategies that strengthened audience engagement and brand voice consistency."
-      ],
-      color: "lavender",
-      rotation: -1,
-    }
-  ];
+import { ExperienceConfigItem } from "@/data/portfolioConfig";
 
+interface ExperienceProps {
+  config: ExperienceConfigItem[];
+}
+
+export default function Experience({ config }: ExperienceProps) {
   const tapeColors = {
     pink: "bg-accent-blue/40",
     green: "bg-accent-pink/40",
@@ -74,7 +51,7 @@ export default function Experience() {
         {/* Decorative clip at the top of the timeline */}
         <div className="absolute top-[-20px] left-[-7px] w-3 h-3 rounded-full bg-text-nearblack" />
 
-        {experiences.map((exp) => (
+        {config.map((exp) => (
           <div key={exp.id} className="relative">
             
             {/* Timeline Dot Node */}

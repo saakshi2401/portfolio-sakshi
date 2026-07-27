@@ -8,8 +8,11 @@ import Skills from "@/components/sections/Skills";
 import CurrentlyBuilding from "@/components/sections/CurrentlyBuilding";
 import Playground from "@/components/sections/Playground";
 import Contact from "@/components/sections/Contact";
+import { getPortfolioConfig } from "@/lib/configHelper";
 
-export default function Home() {
+export default async function Home() {
+  const config = await getPortfolioConfig();
+
   return (
     <div className="flex flex-col min-h-screen">
       {/* Premium Floating Header */}
@@ -17,28 +20,28 @@ export default function Home() {
 
       <main className="flex-1">
         {/* 1. Hero Editorial Section */}
-        <Hero />
+        <Hero config={config.hero} />
 
         {/* 2. About Scrapbook Story */}
-        <About />
+        <About config={config.about} />
 
         {/* 3. Selected Projects Grid */}
         <Projects />
 
         {/* 4. Internship Log Experience */}
-        <Experience />
+        <Experience config={config.experiences} />
 
         {/* 5. Skills Tag Clouds */}
-        <Skills />
+        <Skills config={config.skills} />
 
         {/* 6. Current Side Quest */}
-        <CurrentlyBuilding />
+        <CurrentlyBuilding config={config.currentlyBuilding} />
 
         {/* 7. Playground Sandbox */}
-        <Playground />
+        <Playground config={config.playground} />
 
         {/* 8. Lined Notebook Contact Form */}
-        <Contact />
+        <Contact config={config.contact} />
       </main>
 
       {/* Magazine Footer */}

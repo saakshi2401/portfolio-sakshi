@@ -5,7 +5,10 @@ import { Plus, Trash2, Edit3, LogOut, X, RefreshCw, Save } from "lucide-react";
 import WashiTape from "@/components/ui/WashiTape";
 import { ProjectData } from "@/data/projects";
 
+import ConfigEditor from "./ConfigEditor";
+
 export default function DashboardClient() {
+  const [activeWorkspaceTab, setActiveWorkspaceTab] = useState<"projects" | "config">("projects");
   const [projects, setProjects] = useState<ProjectData[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -173,13 +176,15 @@ export default function DashboardClient() {
         </div>
         
         <div className="flex gap-4">
-          <button
-            onClick={openAddModal}
-            className="px-5 py-2.5 bg-text-nearblack hover:bg-black text-bg-warm font-semibold rounded-lg shadow-sm hover:shadow transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer"
-          >
-            <Plus className="w-4 h-4" />
-            Add Project
-          </button>
+          {activeWorkspaceTab === "projects" && (
+            <button
+              onClick={openAddModal}
+              className="px-5 py-2.5 bg-text-nearblack hover:bg-black text-bg-warm font-semibold rounded-lg shadow-sm hover:shadow transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer animate-fade-in"
+            >
+              <Plus className="w-4 h-4" />
+              Add Project
+            </button>
+          )}
           
           <button
             onClick={handleLogout}
@@ -191,10 +196,35 @@ export default function DashboardClient() {
         </div>
       </div>
 
-      {/* Projects List Container */}
+      {/* Workspace Tab Selector */}
+      <div className="max-w-5xl mx-auto mb-8 flex gap-3">
+        <button
+          onClick={() => setActiveWorkspaceTab("projects")}
+          className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider border cursor-pointer transition-all ${
+            activeWorkspaceTab === "projects"
+              ? "bg-text-nearblack text-bg-warm border-transparent shadow-sm"
+              : "bg-white border-black/10 hover:bg-black/5 text-text-nearblack/75"
+          }`}
+        >
+          📂 Manage Projects
+        </button>
+        <button
+          onClick={() => setActiveWorkspaceTab("config")}
+          className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider border cursor-pointer transition-all ${
+            activeWorkspaceTab === "config"
+              ? "bg-text-nearblack text-bg-warm border-transparent shadow-sm"
+              : "bg-white border-black/10 hover:bg-black/5 text-text-nearblack/75"
+          }`}
+        >
+          ⚙ Edit Portfolio Settings
+        </button>
+      </div>
+
+      {/* Projects List Container or Config Editor Panel */}
       <div className="max-w-5xl mx-auto">
-        
-        {loading ? (
+        {activeWorkspaceTab === "config" ? (
+          <ConfigEditor />
+        ) : loading ? (
           <div className="flex flex-col items-center justify-center py-20 text-text-nearblack/50">
             <RefreshCw className="w-8 h-8 animate-spin mb-2" />
             <p className="font-handwriting text-lg">reading documents...</p>

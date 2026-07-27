@@ -4,7 +4,13 @@ import { Mail, Linkedin, Github, Phone, Send, CheckCircle, BookOpen } from "luci
 import WashiTape from "../ui/WashiTape";
 import Doodle from "../ui/Doodle";
 
-export default function Contact() {
+import { ContactConfig } from "@/data/portfolioConfig";
+
+interface ContactProps {
+  config: ContactConfig;
+}
+
+export default function Contact({ config }: ContactProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -17,7 +23,7 @@ export default function Contact() {
     // Construct WhatsApp message URL
     const messageText = `Dear Sakshi, my name is ${name}. You can write back to me at ${email}. Here is what I wanted to tell you: ${message}`;
     const encodedText = encodeURIComponent(messageText);
-    const whatsappUrl = `https://wa.me/917350966186?text=${encodedText}`;
+    const whatsappUrl = `https://wa.me/${config.whatsappNumber}?text=${encodedText}`;
     
     // Open WhatsApp in a new tab
     window.open(whatsappUrl, "_blank");
@@ -72,54 +78,54 @@ export default function Contact() {
                   Direct Lines
                 </h3>
 
-                <div className="font-handwriting text-xl text-text-nearblack/80 space-y-5 leading-none pt-2">
+                <div className="font-handwriting text-xl text-text-nearblack/80 space-y-5 leading-none pt-2 font-medium">
                   
                   {/* Email */}
                   <a
-                    href="mailto:sakshipatil24january@gmail.com"
+                    href={`mailto:${config.email}`}
                     className="flex items-center gap-3 hover:text-accent-pink transition-colors p-1"
                   >
                     <Mail className="w-5 h-5 text-text-nearblack/60 shrink-0" />
-                    <span>sakshipatil24january@gmail.com</span>
+                    <span>{config.email}</span>
                   </a>
 
                   {/* LinkedIn */}
                   <a
-                    href="https://linkedin.com/in/sakshi-patil-24jan"
+                    href={config.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 hover:text-accent-blue transition-colors p-1"
                   >
                     <Linkedin className="w-5 h-5 text-text-nearblack/60 shrink-0" />
-                    <span>linkedin.com/in/sakshi-patil-24jan</span>
+                    <span>{config.linkedin.replace("https://", "")}</span>
                   </a>
 
                   {/* GitHub */}
                   <a
-                    href="https://github.com/saakshi2401"
+                    href={config.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 hover:text-accent-green transition-colors p-1"
                   >
                     <Github className="w-5 h-5 text-text-nearblack/60 shrink-0" />
-                    <span>github.com/saakshi2401</span>
+                    <span>{config.github.replace("https://", "")}</span>
                   </a>
 
                   {/* Medium */}
                   <a
-                    href="https://medium.com/@sakshipatil24january"
+                    href={config.medium}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 hover:text-accent-pink/80 transition-colors p-1"
                   >
                     <BookOpen className="w-5 h-5 text-text-nearblack/60 shrink-0" />
-                    <span>medium.com/@sakshipatil24january</span>
+                    <span>{config.medium.replace("https://", "")}</span>
                   </a>
 
                   {/* Phone */}
                   <div className="flex items-center gap-3 p-1">
                     <Phone className="w-5 h-5 text-text-nearblack/60 shrink-0" />
-                    <span>+91 73509 66186</span>
+                    <span>+{config.whatsappNumber}</span>
                   </div>
 
                 </div>

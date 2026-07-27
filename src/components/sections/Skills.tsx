@@ -9,35 +9,13 @@ interface SkillCategory {
   color: "pink" | "green" | "blue" | "cream" | "lavender" | "yellow";
 }
 
-export default function Skills() {
-  const skillCategories: SkillCategory[] = [
-    {
-      title: "Languages",
-      skills: ["JavaScript", "Python", "HTML5", "CSS3", "C"],
-      color: "pink",
-    },
-    {
-      title: "Frameworks & Libraries",
-      skills: ["React.js", "Node.js", "Express.js", "MongoDB", "MERN Stack"],
-      color: "green",
-    },
-    {
-      title: "Databases",
-      skills: ["MongoDB", "MySQL"],
-      color: "blue",
-    },
-    {
-      title: "Data & Analytics",
-      skills: ["Power BI", "Pandas", "Matplotlib", "FastF1"],
-      color: "yellow",
-    },
-    {
-      title: "Tools & Design",
-      skills: ["Git", "GitHub", "Figma", "VS Code"],
-      color: "lavender",
-    },
-  ];
+import { SkillCategoryConfigItem } from "@/data/portfolioConfig";
 
+interface SkillsProps {
+  config: SkillCategoryConfigItem[];
+}
+
+export default function Skills({ config }: SkillsProps) {
   // Helper maps for style tags
   const pastelColorClasses = {
     pink: "bg-accent-pink/40 hover:bg-accent-pink border-accent-pink text-pink-950",
@@ -73,7 +51,7 @@ export default function Skills() {
 
       {/* Grid of categories */}
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {skillCategories.map((cat, catIdx) => (
+        {config.map((cat, catIdx) => (
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}

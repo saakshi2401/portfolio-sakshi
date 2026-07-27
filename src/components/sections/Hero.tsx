@@ -5,7 +5,13 @@ import { ArrowRight, Download, MessageSquare } from "lucide-react";
 import Doodle from "../ui/Doodle";
 import HighlightText from "../ui/HighlightText";
 
-export default function Hero() {
+import { HeroConfig } from "@/data/portfolioConfig";
+
+interface HeroProps {
+  config: HeroConfig;
+}
+
+export default function Hero({ config }: HeroProps) {
   return (
     <section className="relative min-h-[90vh] flex flex-col justify-center items-center px-6 py-20 text-center overflow-hidden bg-grid-paper border-b border-black/[0.05]">
       
@@ -45,9 +51,9 @@ export default function Hero() {
           transition={{ duration: 0.5 }}
           className="px-4 py-1.5 bg-accent-yellow border border-black/10 shadow-[2px_4px_0px_rgba(0,0,0,0.05)] rounded-full text-xs font-bold uppercase tracking-wider mb-8 text-text-nearblack rotate-[-1deg]"
         >
-          ✨ Welcoming Opportunities for 2027
+          {config.tag}
         </motion.div>
-
+ 
         {/* Big Editorial Headline */}
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
@@ -55,13 +61,13 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="font-serif text-5xl md:text-7xl lg:text-8xl text-text-nearblack font-normal leading-[1.1] tracking-tight max-w-3xl"
         >
-          Hi, I&apos;m <span className="font-bold relative">Sakshi</span>,
-          <br className="hidden md:inline" /> I build <HighlightText color="#FFD2D7">AI</HighlightText>,{" "}
-          <HighlightText color="#D6E4FF" delay={0.6}>products</HighlightText>,
+          Hi, I&apos;m <span className="font-bold relative">{config.name}</span>,
+          <br className="hidden md:inline" /> I build <HighlightText color="#FFD2D7">{config.highlight1}</HighlightText>,{" "}
+          <HighlightText color="#D6E4FF" delay={0.6}>{config.highlight2}</HighlightText>,
           <br className="hidden md:inline" /> and ideas people{" "}
-          <HighlightText color="#D3F3DB" delay={0.9}>actually enjoy</HighlightText> using.
+          <HighlightText color="#D3F3DB" delay={0.9}>{config.highlight3}</HighlightText> using.
         </motion.h1>
-
+ 
         {/* Short Bio Subtitle */}
         <motion.p
           initial={{ opacity: 0 }}
@@ -69,8 +75,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="mt-8 text-lg md:text-xl text-text-nearblack/70 max-w-xl font-normal leading-relaxed"
         >
-          B.Tech CSE student at WIT Solapur. Full-stack developer &amp; data analyst.
-          Bridging the gap between robust software engineering and smart AI interfaces.
+          {config.subtitle}
         </motion.p>
 
         {/* CTA Buttons */}

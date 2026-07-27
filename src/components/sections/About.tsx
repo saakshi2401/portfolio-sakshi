@@ -6,11 +6,11 @@ import Polaroid from "../ui/Polaroid";
 import Doodle from "../ui/Doodle";
 
 // Minimal Profile photo with fallback to a clean hand-drawn outline avatar
-const ProfilePhoto = () => (
+const ProfilePhoto = ({ src, alt }: { src: string; alt: string }) => (
   <div className="w-full h-full relative bg-[#FAF8F4] flex items-center justify-center">
     <img
-      src="/profile.jpg"
-      alt="Sakshi Avinash Patil"
+      src={src}
+      alt={alt}
       className="w-full h-full object-cover"
       onError={(e) => {
         // Fallback to a minimal, hand-drawn outline sketch avatar
@@ -20,7 +20,13 @@ const ProfilePhoto = () => (
   </div>
 );
 
-export default function About() {
+import { AboutConfig } from "@/data/portfolioConfig";
+
+interface AboutProps {
+  config: AboutConfig;
+}
+
+export default function About({ config }: AboutProps) {
   return (
     <section id="about" className="relative py-24 px-6 bg-bg-warm border-b border-black/[0.05]">
       
@@ -39,9 +45,9 @@ export default function About() {
           
           {/* Polaroid Frame */}
           <Polaroid
-            title="Sakshi Avinash Patil"
-            subtitle="Full-Stack Developer & AI Enthusiast"
-            imageComponent={<ProfilePhoto />}
+            title={config.polaroidTitle}
+            subtitle={config.polaroidSubtitle}
+            imageComponent={<ProfilePhoto src={config.profilePictureUrl} alt={config.polaroidTitle} />}
             rotation={-3}
             tapeColor="bg-accent-pink/40"
             className="w-full max-w-[340px]"
@@ -53,12 +59,9 @@ export default function About() {
               📋 Quick Facts
             </span>
             <ul className="space-y-2 text-[17px] list-disc list-inside">
-              <li>B.Tech CSE Student (WIT Solapur)</li>
-              <li>Expected Graduation: 2027</li>
-              <li>Current Academic CGPA: 9.2 / 10.0</li>
-              <li>Based in Maharashtra, India</li>
-              <li>Obsessed with telemetry pipelines &amp; LLMs</li>
-              <li>Languages: English (Fluent) &amp; Marathi (Native)</li>
+              {config.quickFacts.map((fact, idx) => (
+                <li key={idx}>{fact}</li>
+              ))}
             </ul>
           </StickyNote>
           
@@ -88,19 +91,13 @@ export default function About() {
             {/* Story Content */}
             <div className="pl-6 md:pl-8 space-y-6">
               <h3 className="font-serif text-2xl md:text-3xl text-text-nearblack font-semibold">
-                Building with Intent
+                {config.storyTitle}
               </h3>
               
               <div className="bg-lined-paper text-text-nearblack/80 text-[16px] leading-[28px] space-y-7 pt-1 font-sans">
-                <p>
-                  I am a third-year Computer Science and Engineering student at Walchand Institute of Technology. Ever since I compiled my first C program, I fell in love with the sheer agency of writing code. 
-                </p>
-                <p>
-                  My goal isn&apos;t just to write clean functions—it is to build meaningful products that people enjoy using. Over the past few semesters, I have expanded my toolkit from pure frontend scripting to architecting full-stack React and Express systems, integrating telemetry pipelines, and training NLP chatbots.
-                </p>
-                <p>
-                  I believe software engineering requires both technical rigor and creative design thinking. That is why I spend time wireframing layouts, designing schemas, and analyzing user flows to build highly tactile interfaces.
-                </p>
+                {config.storyParagraphs.map((para, idx) => (
+                  <p key={idx}>{para}</p>
+                ))}
               </div>
             </div>
           </motion.div>
@@ -111,20 +108,20 @@ export default function About() {
             {/* Why I love AI */}
             <StickyNote color="pink" rotation={-1.5} tapeAngle={4}>
               <h4 className="font-serif font-bold text-lg text-text-nearblack mb-2 not-italic">
-                💡 Why I Love AI
+                {config.whyAiTitle}
               </h4>
               <p className="text-[16px] leading-relaxed">
-                It bridges logic and intuition. Building intelligent features allows apps to adapt to the user dynamically, creating highly personalized, conversational experiences.
+                {config.whyAiText}
               </p>
             </StickyNote>
 
             {/* Why I Build */}
             <StickyNote color="green" rotation={1.5} tapeAngle={-4} tapeColor="bg-accent-yellow/40">
               <h4 className="font-serif font-bold text-lg text-text-nearblack mb-2 not-italic">
-                🚀 My Mission
+                {config.myMissionTitle}
               </h4>
               <p className="text-[16px] leading-relaxed">
-                To create digital products that feel premium, perform flawlessly, and address actual pain points—whether that&apos;s managing commerce checkout friction or parsing F1 data.
+                {config.myMissionText}
               </p>
             </StickyNote>
             

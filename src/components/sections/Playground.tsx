@@ -49,7 +49,13 @@ const AINetworkIllustration = () => (
   </svg>
 );
 
-export default function Playground() {
+import { PlaygroundConfig } from "@/data/portfolioConfig";
+
+interface PlaygroundProps {
+  config: PlaygroundConfig;
+}
+
+export default function Playground({ config }: PlaygroundProps) {
   return (
     <section id="playground" className="relative py-24 px-6 bg-grid-paper border-b border-black/[0.05]">
       
@@ -70,8 +76,8 @@ export default function Playground() {
         {/* Column 1: Bookshelf Polaroid */}
         <div className="flex flex-col gap-6 items-center">
           <Polaroid
-            title="Current Bookshelf"
-            subtitle="reading for system designs"
+            title={config.bookshelfTitle}
+            subtitle={config.bookshelfSubtitle}
             imageComponent={<BookIllustration />}
             rotation={-2}
             tapeColor="bg-accent-blue/30"
@@ -84,8 +90,9 @@ export default function Playground() {
               On the Desk
             </span>
             <ul className="space-y-2 text-base list-disc list-inside">
-              <li>Designing Data-Intensive Applications &bull; Martin Kleppmann</li>
-              <li>Patterns of Enterprise Application Architecture</li>
+              {config.bookshelfDeskList.map((book, idx) => (
+                <li key={idx}>{book}</li>
+              ))}
             </ul>
           </StickyNote>
         </div>
@@ -93,8 +100,8 @@ export default function Playground() {
         {/* Column 2: AI Lab Polaroid */}
         <div className="flex flex-col gap-6 items-center">
           <Polaroid
-            title="AI Lab &amp; Agents"
-            subtitle="fine-tuning &amp; orchestration"
+            title={config.aiLabTitle}
+            subtitle={config.aiLabSubtitle}
             imageComponent={<AINetworkIllustration />}
             rotation={2}
             tapeColor="bg-accent-pink/30"
@@ -107,7 +114,7 @@ export default function Playground() {
               Model Sandbox
             </span>
             <p className="text-base leading-relaxed">
-              Playing around with prompt flow libraries and local weights using Ollama. Building single-purpose LLM routers that categorize queries before forwarding to APIs.
+              {config.aiLabSandboxText}
             </p>
           </StickyNote>
         </div>
@@ -134,26 +141,14 @@ export default function Playground() {
             </h3>
 
             <div className="bg-lined-paper font-sans text-sm text-text-nearblack/85 leading-[28px] space-y-6 pt-1">
-              <div>
-                <span className="font-bold text-xs uppercase tracking-widest text-accent-pink block mb-0.5">
-                  01 / WebGL Shader Art
-                </span>
-                <p>Learning raw canvas transformations to build organic liquid background blobs that ripple with mouse hover offsets.</p>
-              </div>
-
-              <div>
-                <span className="font-bold text-xs uppercase tracking-widest text-accent-blue block mb-0.5">
-                  02 / F1 Race Analytics
-                </span>
-                <p>Digging into FastF1 telemetry arrays to compare telemetry lines of Leclerc and Hamilton in qualifying laps.</p>
-              </div>
-
-              <div>
-                <span className="font-bold text-xs uppercase tracking-widest text-accent-green block mb-0.5">
-                  03 / Prompt Engineering
-                </span>
-                <p>Documenting structured prompt patterns (chain-of-thought, few-shot prompt injection) for production chatbots.</p>
-              </div>
+              {config.rabbitHoles.map((hole) => (
+                <div key={hole.id}>
+                  <span className={`font-bold text-xs uppercase tracking-widest ${hole.colorClass} block mb-0.5`}>
+                    {hole.num} / {hole.tag}
+                  </span>
+                  <p>{hole.description}</p>
+                </div>
+              ))}
             </div>
           </div>
         </motion.div>
