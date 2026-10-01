@@ -14,40 +14,6 @@ export interface ProjectData {
 
 export const projectsData: ProjectData[] = [
   {
-    id: "quick-commerce",
-    title: "Quick Commerce Web Application",
-    category: "web",
-    categoryLabel: "MERN Stack",
-    color: "bg-accent-blue",
-    techStack: ["MongoDB", "Express.js", "React.js", "Node.js"],
-    problem: "A quick commerce platform needs a streamlined flow for product browsing, cart management and order placement.",
-    solution: "Led a cross-functional team to design and ship a full-stack quick commerce platform with product browsing, cart management and order placement.",
-    features: [
-      "Designed and delivered a full-stack application for product browsing and shopping flows.",
-      "Architected RESTful APIs and MongoDB schemas for users, products and orders.",
-      "Built a responsive React.js frontend with search, filtering and a streamlined checkout flow.",
-    ],
-    illustrationKey: "commerce",
-    github: "https://github.com/saakshi2401/quick_commerce_website",
-  },
-  {
-    id: "social-chatbot",
-    title: "AI Chatbot for Social Media Management",
-    category: "ai",
-    categoryLabel: "AI / NLP",
-    color: "bg-accent-pink",
-    techStack: ["Python", "AI API", "NLP", "JavaScript"],
-    problem: "Generating platform-specific social media content repeatedly can be time-consuming and inconsistent.",
-    solution: "Engineered a conversational AI assistant that generates captions and post copy using third-party AI APIs and NLP techniques.",
-    features: [
-      "Built an interactive chat UI that lets users refine AI-generated content iteratively.",
-      "Used prompt-engineering patterns to improve the contextual relevance of generated outputs.",
-      "Explored practical AI-assisted content generation for social media workflows.",
-    ],
-    illustrationKey: "chatbot",
-    github: "https://github.com/saakshi2401/socialbot_ai",
-  },
-  {
     id: "eia-platform",
     title: "Environmental Impact Assessment (EIA) Preliminary & Sustainability Decision Support Platform",
     category: "web",
