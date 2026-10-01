@@ -50,10 +50,10 @@ export default function Contact({ config }: ContactProps) {
         <div className="text-center mb-16 relative">
           <Doodle type="sparkle" className="absolute top-[-25px] right-[30%] w-10 h-10 text-accent-pink" />
           <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-text-nearblack font-normal">
-            Let&apos;s <span className="italic font-bold">Write a Story</span> Together
+            Let&apos;s <span className="italic font-bold">Build Something Interesting</span>
           </h2>
-          <p className="font-handwriting text-xl text-text-nearblack/50 mt-2">
-            drop a line, share an idea, or say hello.
+          <p className="font-handwriting text-xl text-text-nearblack/50 mt-2 max-w-3xl mx-auto">
+            I am currently looking for internship opportunities where I can apply my skills in Data Analytics and Frontend Development while continuing to explore AI, UI/UX and product development.
           </p>
         </div>
 

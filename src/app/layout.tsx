@@ -22,8 +22,8 @@ const handwritingFont = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Sakshi Avinash Patil | AI Product Builder, Full-Stack Developer & Data Analyst",
-  description: "Personal portfolio of Sakshi Avinash Patil, exploring data, full-stack systems, and conversational AI solutions.",
+  title: "Sakshi Patil | Data Analytics • Frontend Development • AI/ML • UI/UX",
+  description: "Portfolio of Sakshi Patil, a final-year Computer Science Engineering student working with data and frontend technologies while exploring AI, UI/UX and product development.",
 };
 
 export default function RootLayout({

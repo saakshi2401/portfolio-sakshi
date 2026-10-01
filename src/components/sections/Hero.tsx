@@ -61,11 +61,10 @@ export default function Hero({ config }: HeroProps) {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="font-serif text-5xl md:text-7xl lg:text-8xl text-text-nearblack font-normal leading-[1.1] tracking-tight max-w-3xl"
         >
-          Hi, I&apos;m <span className="font-bold relative">{config.name}</span>,
-          <br className="hidden md:inline" /> I build <HighlightText color="#FFD2D7">{config.highlight1}</HighlightText>,{" "}
-          <HighlightText color="#D6E4FF" delay={0.6}>{config.highlight2}</HighlightText>,
-          <br className="hidden md:inline" /> and ideas people{" "}
-          <HighlightText color="#D3F3DB" delay={0.9}>{config.highlight3}</HighlightText> using.
+          Hi, I&apos;m <span className="font-bold relative">{config.name}</span>, and I build
+          <br className="hidden md:inline" /> <HighlightText color="#FFD2D7">{config.highlight1}</HighlightText>,
+          <HighlightText color="#D6E4FF" delay={0.6}>{" "}{config.highlight2}</HighlightText>,
+          <br className="hidden md:inline" /> and experiences people can <HighlightText color="#D3F3DB" delay={0.9}>{config.highlight3}</HighlightText>.
         </motion.h1>
  
         {/* Short Bio Subtitle */}

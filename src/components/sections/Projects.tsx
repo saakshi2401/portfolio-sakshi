@@ -82,7 +82,7 @@ const GenericIllustration = () => (
 );
 
 export default function Projects() {
-  const [filter, setFilter] = useState<"all" | "web" | "ai" | "data">("all");
+  const [filter, setFilter] = useState<"all" | "web" | "data">("all");
 
   const getIllustration = (key: string) => {
     switch (key) {
@@ -133,7 +133,7 @@ export default function Projects() {
 
       {/* Filter Tabs */}
       <div className="max-w-6xl mx-auto mb-12 flex flex-wrap gap-3">
-        {(["all", "web", "ai", "data"] as const).map((tab) => (
+        {(["all", "web", "data"] as const).map((tab) => (
           <button
             key={tab}
             onClick={() => setFilter(tab)}
@@ -144,8 +144,7 @@ export default function Projects() {
             }`}
           >
             {tab === "all" && "✨ All Projects"}
-            {tab === "web" && "💻 Full-Stack (MERN)"}
-            {tab === "ai" && "🧠 AI / NLP"}
+            {tab === "web" && "💻 Product + Frontend"}
             {tab === "data" && "📊 Data & Analytics"}
           </button>
         ))}

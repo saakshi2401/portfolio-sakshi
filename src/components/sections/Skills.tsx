@@ -105,8 +105,8 @@ export default function Skills({ config }: SkillsProps) {
           <h4 className="font-serif font-bold text-lg text-text-nearblack mb-1">
             Always Learning
           </h4>
-          <p className="font-handwriting text-base text-text-nearblack/60 max-w-[200px]">
-            Currently going down AI agents and LLM orchestration rabbit holes!
+          <p className="font-handwriting text-base text-text-nearblack/60 max-w-[220px]">
+            Building deeper practical skills through projects and interview preparation.
           </p>
         </motion.div>
       </div>
